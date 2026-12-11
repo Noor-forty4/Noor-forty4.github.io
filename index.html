@@ -7,163 +7,28 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{height:100%}
-    body{
-      font-family:Inter, Arial, sans-serif;
-      background:linear-gradient(135deg,#0f1b36 0%,#08102a 60%,#041022 100%);
-      color:#dffcf1;
-      overflow-x:hidden;
-      overflow-y:auto;
-    }
+    body{font-family:Inter,Arial,sans-serif;background:linear-gradient(135deg,#0f1b36 0%,#08102a 60%,#041022 100%);color:#dffcf1;min-height:100vh;overflow-x:hidden}
     .site-header{position:fixed;left:0;right:0;top:18px;z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px}
     .site-title{font-weight:800;font-size:40px;letter-spacing:4px;background:linear-gradient(90deg,#00d4ff,#ff006e,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(0,212,255,0.18)}
-    .site-sub{font-size:13px;color:#9fe6d5;opacity:0.9;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,212,255,0.06);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
-    .made-by{font-size:14px;color:#bffbe8;font-weight:600;opacity:0.95}
+    .site-sub{font-size:13px;color:#9fe6d5;padding:6px 12px;border-radius:999px;border:1px solid rgba(0,212,255,0.06);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    .made-by{font-size:14px;color:#bffbe8;font-weight:600}
     .bg-animation{position:fixed;inset:0;z-index:0;pointer-events:none}
-    .orb{position:absolute;border-radius:50%;filter:blur(36px);opacity:0.28;mix-blend-mode:screen;animation:floaty 8s ease-in-out infinite}
+    .orb{position:absolute;border-radius:50%;filter:blur(36px);opacity:0.28;mix-blend-mode:screen}
     .orb1{width:260px;height:260px;background:#00d4ff;left:-90px;top:-60px}
     .orb2{width:360px;height:360px;background:#ff006e;right:-120px;bottom:-120px}
     .orb3{width:300px;height:300px;background:#00ff88;right:12%;top:40%}
-    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
-    .proxy-collection{position:relative;z-index:5;width:min(1180px,calc(100% - 32px));margin:120px auto 0;display:flex;flex-direction:column;gap:22px}
-    .proxy-group{padding:18px 18px 14px;border-radius:18px;border:1px solid rgba(0,212,255,0.12);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.16));box-shadow:0 16px 28px rgba(0,0,0,0.2)}
-    .group-header{font-size:12px;font-weight:800;letter-spacing:2px;color:#a9f7e4;text-transform:uppercase;margin:0 0 14px;opacity:0.95}
-    .proxy-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
-    .floating-box{width:150px;height:150px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#e8fff6;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.12));padding:12px;position:relative;border:1px solid rgba(0,212,255,0.12);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;overflow:hidden}
-    .floating-box::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(255,0,110,0.08));opacity:0;transition:opacity .25s ease}
-    .floating-box:hover{transform:translateY(-10px) scale(1.04);border-color:#ff006e;box-shadow:0 18px 60px rgba(0,212,255,0.06)}
-    .floating-box:hover::before{opacity:1}
-    .floating-box .label{font-size:14px;color:#bffbe8;margin-top:8px;font-weight:700;position:relative;z-index:1}
-    .status-section{z-index:5;padding:40px 20px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-top:1px solid rgba(255,255,255,0.02);margin-top:40px;color:#bffbe8}
-    .status-section h3{margin-bottom:8px}
-    .status-grid{display:flex;gap:20px;flex-wrap:wrap}
-    .status-card{background:rgba(0,0,0,0.35);padding:16px;border-radius:10px;min-width:220px}
-    .chat-panel{position:fixed;left:20px;bottom:60px;width:360px;max-width:calc(100% - 40px);z-index:40;background:linear-gradient(180deg,rgba(8,16,34,0.98),rgba(2,6,16,0.98));border:2px solid rgba(0,212,255,0.16);border-radius:18px;box-shadow:0 22px 60px rgba(0,0,0,0.5);overflow:hidden}
-    .chat-header{padding:12px 14px;background:linear-gradient(90deg,rgba(0,212,255,0.08),rgba(255,0,110,0.05));display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,212,255,0.08)}
-    .chat-header h4{font-size:14px;margin:0;color:#c6fff0;font-weight:700;flex:1}
-    .chat-close{font-size:18px;background:transparent;border:none;color:#9fe6d5;cursor:pointer;padding:4px 8px;border-radius:6px;transition:all .2s;font-weight:700;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
-    .chat-close:hover{background:rgba(255,0,110,0.15);color:#ff006e}
-    .chat-body{padding:12px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:rgba(0,0,0,0.2)}
-    .small-muted{font-size:12px;color:#9fdccf;padding:8px;text-align:center}
-    .online-bar{position:fixed;left:0;right:0;bottom:0;height:40px;background:linear-gradient(90deg,rgba(0,0,0,0.4),rgba(0,0,0,0.2));display:flex;align-items:center;justify-content:center;color:#bffbe8;font-size:13px;letter-spacing:0.6px}
-    @media (max-width:640px){.proxy-collection{margin-top:100px;width:calc(100% - 20px)}.chat-panel{left:10px;right:10px;width:auto}.chat-body{max-height:220px}}
+    .proxy-collection{position:relative;z-index:5;width:min(1180px,calc(100% - 32px));margin:160px auto 80px;text-align:center}
+    .empty-state{padding:40px;border-radius:18px;border:1px solid rgba(0,212,255,0.12);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.16));color:#9fe6d5}
   </style>
 </head>
 <body>
-  <div class="bg-animation">
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="orb orb3"></div>
-  </div>
-
+  <div class="bg-animation"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
   <header class="site-header">
     <div class="site-title">🎮 TUFF</div>
     <div class="site-sub made-by">Made by Muhanad</div>
   </header>
-
   <main class="proxy-collection" role="main">
-    <section class="proxy-group">
-      <h2 class="group-header">Bonus</h2>
-      <div class="proxy-grid">
-        <a class="floating-box" href="https://student-97259e62b0.anko.rest/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Student</div></a>
-        <a class="floating-box" href="https://student-cedbcb7b3e.meowd.rest/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Student</div></a>
-        <a class="floating-box" href="https://student-0d10d67a28.anko.lol/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Student</div></a>
-        <a class="floating-box" href="https://trucks-motorcycles-controlled-audience.trycloudflare.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Cloudflare</div></a>
-        <a class="floating-box" href="https://ckt.decipherindia.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">CKT</div></a>
-        <a class="floating-box" href="https://ckt.goldis.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Goldis</div></a>
-        <a class="floating-box" href="https://ckt.sagarshrestha1999.com.np/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Sagar</div></a>
-        <a class="floating-box" href="https://ckt.suryanath.com.np/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Suryanath</div></a>
-        <a class="floating-box" href="https://ddidd.eglobaltravelmedia.asia/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Ddidd</div></a>
-        <a class="floating-box" href="https://c00lkid.ansoft.cl/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">C00LKid</div></a>
-        <a class="floating-box" href="https://c00lkid.manoahinvest.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Manoah</div></a>
-        <a class="floating-box" href="https://c00lkid.scarboroughgymelites.ca/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Scarborough</div></a>
-        <a class="floating-box" href="https://c00lkid.latinliturgy.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Latin</div></a>
-        <a class="floating-box" href="https://weslack.govt.hu/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Slack</div></a>
-        <a class="floating-box" href="https://we-slack.tribeoftwo.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Tribe</div></a>
-        <a class="floating-box" href="https://haven-learning.dikpalkc.com.np/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Haven</div></a>
-        <a class="floating-box" href="https://essay-writing.govt.hu/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Essay</div></a>
-        <a class="floating-box" href="https://essay-writing-test.govt.hu/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Essay Test</div></a>
-        <a class="floating-box" href="https://galaxystars.twilightparadox.com/" target="_blank" rel="noopener noreferrer">Bonus<div class="label">Galaxy</div></a>
-      </div>
-    </section>
-
-    <section class="proxy-group">
-      <h2 class="group-header">Truffled</h2>
-      <div class="proxy-grid">
-        <a class="floating-box" href="https://spanish-class.scottbaptist.com/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Spanish</div></a>
-        <a class="floating-box" href="https://testsdf.confiarriendo.cl/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Testsdf</div></a>
-        <a class="floating-box" href="https://jury.tjarba.com/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Jury</div></a>
-        <a class="floating-box" href="https://usexecutivebranchinformation.govt.hu/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Govt</div></a>
-        <a class="floating-box" href="https://eduixl.b-cdn.net/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Eduixl</div></a>
-        <a class="floating-box" href="https://stocks.netmarket.gr/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Stocks</div></a>
-        <a class="floating-box" href="https://clever.luluschool.world/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Clever</div></a>
-        <a class="floating-box" href="https://lemondeavenir.com/" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Lemonde</div></a>
-      </div>
-    </section>
-
-    <section class="proxy-group">
-      <h2 class="group-header">Petezah</h2>
-      <div class="proxy-grid">
-        <a class="floating-box" href="https://choperascabodefrio.com.ar/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Chopera</div></a>
-        <a class="floating-box" href="https://bilgi.cyou/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Bilgi</div></a>
-        <a class="floating-box" href="https://bioskopkeren.bond/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Bioskop</div></a>
-        <a class="floating-box" href="https://bobevanslistenssmg.cfd/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Bobevans</div></a>
-        <a class="floating-box" href="https://businessjobs.info/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">BusinessJobs</div></a>
-        <a class="floating-box" href="https://businessschool.cc/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">BusinessSchool</div></a>
-        <a class="floating-box" href="https://cafergot.sbs/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Cafergot</div></a>
-        <a class="floating-box" href="https://cdnpro.cyou/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">CDNPro</div></a>
-        <a class="floating-box" href="https://cials.cfd/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Cials</div></a>
-        <a class="floating-box" href="https://cillin.cfd/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Cillin</div></a>
-        <a class="floating-box" href="https://math.horan.id.au/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">Math</div></a>
-        <a class="floating-box" href="https://ask-her-out.lakeballs.fi/" target="_blank" rel="noopener noreferrer">Petezah<div class="label">AskHerOut</div></a>
-      </div>
-    </section>
-
-    <section class="proxy-group">
-      <h2 class="group-header">Astra</h2>
-      <div class="proxy-grid">
-        <a class="floating-box" href="https://s3.amazonaws.com/learn-for-free/index.html" target="_blank" rel="noopener noreferrer">Astra<div class="label">Learn</div></a>
-        <a class="floating-box" href="https://s3.amazonaws.com/jacob-institute/index.html" target="_blank" rel="noopener noreferrer">Astra<div class="label">Jacob</div></a>
-        <a class="floating-box" href="https://cdn.jsdelivr.net/gh/dragonx-astra/astra-svg@latest/logo.svg#/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Logo</div></a>
-        <a class="floating-box" href="https://oqyo.corea.is" target="_blank" rel="noopener noreferrer">Astra<div class="label">Oqyo</div></a>
-        <a class="floating-box" href="https://ryym.corea.is" target="_blank" rel="noopener noreferrer">Astra<div class="label">Ryym</div></a>
-        <a class="floating-box" href="https://svoe.corea.is" target="_blank" rel="noopener noreferrer">Astra<div class="label">Svoe</div></a>
-        <a class="floating-box" href="https://mega-math22.c00lcars.media/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Mega</div></a>
-        <a class="floating-box" href="https://nova-hub84.c00lkiddtech.live/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Nova</div></a>
-        <a class="floating-box" href="https://pro-flame9.fixfixyoutube.com/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Flame</div></a>
-        <a class="floating-box" href="https://bright-gamer17.idkleanlearn.dpdns.org/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Bright</div></a>
-        <a class="floating-box" href="https://vivid-learn50.learninghub.fit/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Vivid</div></a>
-        <a class="floating-box" href="https://dark-study97.lucario.site/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Dark</div></a>
-        <a class="floating-box" href="https://sharp-bear11.reroblox.com/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Sharp</div></a>
-        <a class="floating-box" href="https://clever-spark19.six-seven.best/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Clever</div></a>
-        <a class="floating-box" href="https://turbo-hub67.ssquatch.lol/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Turbo</div></a>
-        <a class="floating-box" href="https://elite-tiger63.studypath.academy/" target="_blank" rel="noopener noreferrer">Astra<div class="label">Elite</div></a>
-      </div>
-    </section>
+    <div class="empty-state">No websites listed.</div>
   </main>
-
-  <section class="status-section" id="status">
-    <h3>Site status &amp; chat</h3>
-    <div class="status-grid">
-      <div class="status-card"><strong>Online visitors:</strong><div style="margin-top:8px;font-size:20px" id="statusOnline">1</div><div class="small-muted">Local session tracking enabled.</div></div>
-      <div class="status-card"><strong>Chat status:</strong><div style="margin-top:8px;font-size:14px" id="statusChat">Local mode (working)</div><div class="small-muted">Chat is working in local mode with profanity filter enabled.</div></div>
-      <div class="status-card"><strong>Chat visibility:</strong><div style="margin-top:8px;font-size:14px" id="statusVisibility">Visible</div><div class="small-muted">Click the X button to close the chat panel.</div></div>
-    </div>
-  </section>
-
-  <aside id="chatPanel" class="chat-panel" aria-label="Site chat / feedback">
-    <div class="chat-header">
-      <h4>💬 Public Chat</h4>
-      <button id="chatClose" class="chat-close" title="Close chat">✕</button>
-    </div>
-    <div class="chat-body" id="chatBody">
-      <div class="small-muted">Welcome! No inappropriate content or cursing allowed.</div>
-    </div>
-    <div class="chat-footer">
-      <input id="chatInput" class="chat-input" placeholder="Type a message..." aria-label="Chat input" />
-      <button id="chatSend" class="chat-send">Send</button>
-    </div>
-  </aside>
-
-  <div class="online-bar">Online visitors: <span id="onlineCount">1</span></div>
 </body>
 </html>
