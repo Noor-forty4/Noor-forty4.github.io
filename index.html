@@ -17,8 +17,16 @@
     .orb1{width:260px;height:260px;background:#00d4ff;left:-90px;top:-60px}
     .orb2{width:360px;height:360px;background:#ff006e;right:-120px;bottom:-120px}
     .orb3{width:300px;height:300px;background:#00ff88;right:12%;top:40%}
-    .proxy-collection{position:relative;z-index:5;width:min(1180px,calc(100% - 32px));margin:160px auto 80px;text-align:center}
-    .empty-state{padding:40px;border-radius:18px;border:1px solid rgba(0,212,255,0.12);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.16));color:#9fe6d5}
+    .proxy-collection{position:relative;z-index:5;width:min(1180px,calc(100% - 32px));margin:120px auto 80px;display:flex;flex-direction:column;gap:22px}
+    .proxy-group{padding:18px 18px 14px;border-radius:18px;border:1px solid rgba(0,212,255,0.12);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.16));box-shadow:0 16px 28px rgba(0,0,0,0.2)}
+    .group-header{font-size:12px;font-weight:800;letter-spacing:2px;color:#a9f7e4;text-transform:uppercase;margin:0 0 14px;opacity:0.95}
+    .proxy-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+    .floating-box{width:150px;height:150px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#e8fff6;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.12));padding:12px;position:relative;border:1px solid rgba(0,212,255,0.12);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;overflow:hidden}
+    .floating-box::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(255,0,110,0.08));opacity:0;transition:opacity .25s ease}
+    .floating-box:hover{transform:translateY(-10px) scale(1.04);border-color:#ff006e;box-shadow:0 18px 60px rgba(0,212,255,0.06)}
+    .floating-box:hover::before{opacity:1}
+    .floating-box .label{font-size:14px;color:#bffbe8;margin-top:8px;font-weight:700;position:relative;z-index:1}
+    @media (max-width:640px){.proxy-collection{margin-top:100px;width:calc(100% - 20px)}}
   </style>
 </head>
 <body>
@@ -28,7 +36,26 @@
     <div class="site-sub made-by">Made by Muhanad</div>
   </header>
   <main class="proxy-collection" role="main">
-    <div class="empty-state">No websites listed.</div>
+    <section class="proxy-group">
+      <h2 class="group-header">Truffled</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://blackmoon.blackstaropal.org" target="_blank" rel="noopener noreferrer">Truffled<div class="label">Blackmoon</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Mochi</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://mochi.rest" target="_blank" rel="noopener noreferrer">Mochi<div class="label">Mochi</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Flare</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://gifto.paltrinieri.com.ar" target="_blank" rel="noopener noreferrer">Flare<div class="label">Gifto</div></a>
+        <a class="floating-box" href="https://green.petherapy.org" target="_blank" rel="noopener noreferrer">Flare<div class="label">Green</div></a>
+        <a class="floating-box" href="https://remix.suntcrestin.ro" target="_blank" rel="noopener noreferrer">Flare<div class="label">Remix</div></a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
