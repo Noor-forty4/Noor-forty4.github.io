@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>TUFF — Link Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307101f'/%3E%3Cpath d='M16 4 28 16 16 28 4 16z' fill='%2363d7ff'/%3E%3C/svg%3E" />
   <style>
     :root{--cyan:#63d7ff;--mint:#78f6c7;--pink:#ff78bd;--ink:#07101f;--panel:rgba(10,22,42,.78)}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -67,10 +68,51 @@
     .news-index{flex:0 0 25px;height:25px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#65d9ff,#7e72eb);color:#07101f;font-size:9px;font-weight:950}
     .news-item p{color:#9db2c1;font-size:11px;line-height:1.45}
     .empty-state{padding:30px;text-align:center;color:#9bb1c1;border:1px dashed rgba(99,215,255,.22);border-radius:16px}
+    .collection-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid rgba(149,205,236,.105);border-radius:14px;background:rgba(10,22,42,.78)}
+    .collection-toolbar button,.collection-toolbar select,.card-action{min-height:44px;border:1px solid rgba(137,205,255,.18);border-radius:10px;background:rgba(13,29,52,.9);color:#eaf7fb;font:inherit;font-size:12px;padding:0 12px}
+    .collection-toolbar button,.card-action{cursor:pointer}
+    .collection-toolbar button:hover,.card-action:hover{border-color:var(--cyan);background:rgba(35,73,102,.9)}
+    .collection-toolbar button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}
+    .collection-toolbar select{max-width:100%;cursor:pointer}
+    .instructions{position:relative}
+    .instructions summary{min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid rgba(137,205,255,.18);border-radius:10px;color:#dff8ff;font-size:12px;cursor:pointer;list-style:none}
+    .instructions summary::-webkit-details-marker{display:none}
+    .instructions p{position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:min(320px,80vw);padding:12px;border:1px solid rgba(137,205,255,.18);border-radius:10px;background:#0d1d34;color:#d1e5ef;font-size:12px;line-height:1.5;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    .link-card{position:relative;min-width:0}
+    .link-card .floating-box{height:100%;padding-top:27px;padding-bottom:38px}
+    .link-card .label{margin-top:5px}
+    .domain-name{display:block;position:relative;z-index:1;max-width:100%;margin-top:4px;color:#819caf;font-size:10px;overflow-wrap:anywhere}
+    .favicon{position:absolute;top:9px;left:9px;width:20px;height:20px;display:grid;place-items:center;border:1px solid rgba(99,215,255,.3);border-radius:6px;background:linear-gradient(145deg,#65d9ff,#8e72ff);color:#07101f;font-size:11px;font-weight:900}
+    .status-tag{position:absolute;left:8px;bottom:8px;color:#a8c2d3;font-size:9px;font-weight:700}
+    .card-actions{position:absolute;right:6px;bottom:5px;display:flex;gap:4px}
+    .card-action{min-height:44px;min-width:44px;padding:0 7px;font-size:16px}
+    .card-action[aria-pressed="true"]{color:#ffd86b;border-color:#ffd86b}
+    .group-header button{margin-left:auto;min-height:44px;border:1px solid rgba(137,205,255,.18);border-radius:9px;background:rgba(13,29,52,.85);color:#dff8ff;padding:0 10px;font:inherit;font-size:10px;letter-spacing:normal;cursor:pointer}
+    .group-header button:hover{border-color:var(--cyan)}
+    .toolbar-status{flex:1 1 100%;min-height:16px;color:#91a8bb;font-size:11px}
+    .help-card{padding:15px}
+    .help-card h3{margin-bottom:8px;color:#a8c2d3;font-size:10px;text-transform:uppercase;letter-spacing:.16em}
+    .help-card p,.help-card li{color:#9db2c1;font-size:11px;line-height:1.55}
+    .help-card ul{padding-left:17px}
+    .updated-at{display:block;margin-top:10px;color:#9db2c1;font-size:10px}
+    body.light-theme{background:#edf5fa;color:#142738}
+    body.light-theme::before{background:linear-gradient(145deg,#f7fbff,#e6f0f7)}
+    body.light-theme::after{opacity:.3}
+    body.light-theme .site-header{background:rgba(245,250,255,.92);border-color:rgba(40,90,120,.18)}
+    body.light-theme .site-title{color:#17334a}
+    body.light-theme .search-shell,body.light-theme .collection-toolbar,body.light-theme .collection-toolbar select,body.light-theme .collection-toolbar button{background:#fff;color:#17334a;border-color:rgba(40,90,120,.2)}
+    body.light-theme .search-shell input{color:#17334a}
+    body.light-theme .instructions summary{color:#17334a;border-color:rgba(40,90,120,.2)}
+    body.light-theme .instructions p{background:#fff;color:#28485e;border-color:rgba(40,90,120,.2)}
+    body.light-theme .proxy-group,body.light-theme .update-card,body.light-theme .news-card,body.light-theme .help-card{background:rgba(255,255,255,.88);border-color:rgba(40,90,120,.18)}
+    body.light-theme .floating-box{background:linear-gradient(145deg,#fff,#eaf3f8);color:#17334a;border-color:rgba(40,90,120,.2)}
+    body.light-theme .floating-box .label,body.light-theme .group-header,body.light-theme .help-card p,body.light-theme .help-card li{color:#456276}
+    body.light-theme .link-card .card-action,body.light-theme .group-header button{background:#fff;color:#17334a;border-color:rgba(40,90,120,.2)}
+    .recent-badge{margin-left:5px;padding:3px 6px;border-radius:999px;background:rgba(120,246,199,.12);color:var(--mint);font-size:9px;letter-spacing:normal}
     [hidden]{display:none!important}
     @media (max-width:1050px){.site-header{grid-template-columns:180px minmax(260px,1fr) 170px}.page-layout{grid-template-columns:minmax(0,1fr) 260px}.proxy-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
     @media (max-width:820px){.site-header{height:112px;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px}.brand-mark{width:38px;height:38px;border-radius:12px}.search-shell{grid-column:1/-1;grid-row:2;width:100%;height:42px}.header-meta{grid-column:2;grid-row:1}.page-layout{grid-template-columns:1fr;width:calc(100% - 24px);margin-top:128px}.update-rail{position:relative;top:auto;order:-1}.news-card{display:none}.proxy-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}
-    @media (max-width:640px){.site-header{height:124px;grid-template-columns:1fr}.brand{justify-content:center}.brand-copy{align-items:center}.header-meta{display:none}.search-shell{grid-column:1;grid-row:2}.page-layout{margin-top:138px}.proxy-group{padding:12px}.proxy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.floating-box{min-height:96px}.update-card{border-radius:14px}.update-card h2{font-size:22px}.update-card p{max-width:280px}}
+    @media (max-width:640px){.site-header{height:124px;grid-template-columns:1fr}.brand{justify-content:center}.brand-copy{align-items:center}.header-meta{display:none}.search-shell{grid-column:1;grid-row:2}.page-layout{margin-top:138px}.proxy-group{padding:12px}.proxy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.floating-box{min-height:96px}.link-card .floating-box{min-height:132px;padding-bottom:40px}.collection-toolbar{gap:6px}.collection-toolbar select,.collection-toolbar button{flex:1 1 calc(50% - 6px)}.update-card{border-radius:14px}.update-card h2{font-size:22px}.update-card p{max-width:280px}.help-card{display:block}}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proxy-group{animation:none}}
   </style>
 </head>
@@ -96,6 +138,26 @@
   </header>
   <div class="page-layout">
   <main class="proxy-collection" id="proxy-collection" role="main">
+    <div class="collection-toolbar" aria-label="Link controls">
+      <button id="theme-toggle" type="button" aria-pressed="false">Light theme</button>
+      <button id="favorites-toggle" type="button" aria-pressed="false">Favorites</button>
+      <button id="recent-toggle" type="button" aria-pressed="false">Recently added</button>
+      <select id="sort-links" aria-label="Sort collections">
+        <option value="default">Original order</option>
+        <option value="alpha">Collections A-Z</option>
+        <option value="count">Most links</option>
+        <option value="visited">Most visited</option>
+      </select>
+      <select id="domain-filter" aria-label="Filter by domain">
+        <option value="">All domains</option>
+      </select>
+      <button id="open-visible" type="button">Open visible links</button>
+      <details class="instructions">
+        <summary>How to use</summary>
+        <p>Search by collection, name, or domain. Save favorites with the star, copy a URL with the copy button, and use the domain filter to narrow results. Availability is unverified until you open a link.</p>
+      </details>
+      <p class="toolbar-status" id="toolbar-status" role="status" aria-live="polite"></p>
+    </div>
     <section class="proxy-group">
       <h2 class="group-header">Truffled</h2>
       <div class="proxy-grid">
@@ -310,12 +372,309 @@
         <a class="floating-box" href="https://fluxsphere.b-cdn.net/" target="_blank" rel="noopener noreferrer">LunarNode<div class="label">Flux Sphere CDN</div></a>
       </div>
     </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Xylora</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://gekj914wvf.montanalibre.cl/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://xv9jly5y6k.vdthe.com/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://yuarscsal6.spboootransauto.ru/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://wusntjnkmd.customiseta.com.br/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">Customiseta</div></a>
+        <a class="floating-box" href="https://znb5tgl0ns.nutra-it.co.kr/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://x5kzw0j7k1.shadowsushi.com/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">Shadow Sushi</div></a>
+        <a class="floating-box" href="https://notblocked.languageandthought.com/" target="_blank" rel="noopener noreferrer">Xylora<div class="label">Language and Thought</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Achroma</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://blue-flower-093ff020f.8.azurestaticapps.net/app.html?h=b3ju3kdqja" target="_blank" rel="noopener noreferrer">Achroma<div class="label">Azure Static Apps</div></a>
+        <a class="floating-box" href="https://dizdsv1hydhav.cloudfront.net/" target="_blank" rel="noopener noreferrer">Achroma<div class="label">CloudFront</div></a>
+        <a class="floating-box" href="https://cdn.jsdelivr.net/gh/achroma-ubg/svg@latest/index.svg?h=p2v5bkjh3w" target="_blank" rel="noopener noreferrer">Achroma<div class="label">jsDelivr</div></a>
+        <a class="floating-box" href="https://geometry11765.blob.core.windows.net/$web/index.html" target="_blank" rel="noopener noreferrer">Achroma<div class="label">Azure Blob</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Galaxy V7</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://help.rebc.study/" target="_blank" rel="noopener noreferrer">Galaxy V7<div class="label">REBC Study</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Opium</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://anything.goscotland.info/" target="_blank" rel="noopener noreferrer">Opium<div class="label">Go Scotland</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Desync</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://sowepartnercapiche.clearbeat.cfd/" target="_blank" rel="noopener noreferrer">Desync<div class="label">Clearbeat</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Lyra</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://dgjno1bbjselr.cloudfront.net/" target="_blank" rel="noopener noreferrer">Lyra<div class="label">CloudFront</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">DOGEUB</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://dogeub.windctrl.md" target="_blank" rel="noopener noreferrer">DOGEUB<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://dogeub.spboootransauto.ru" target="_blank" rel="noopener noreferrer">DOGEUB<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://dogeub.montanalibre.cl" target="_blank" rel="noopener noreferrer">DOGEUB<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://dogeub.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">DOGEUB<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://dogeub.customiseta.com.br" target="_blank" rel="noopener noreferrer">DOGEUB<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Interstellar</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://interstellar.windctrl.md" target="_blank" rel="noopener noreferrer">Interstellar<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://interstellar.spboootransauto.ru" target="_blank" rel="noopener noreferrer">Interstellar<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://interstellar.montanalibre.cl" target="_blank" rel="noopener noreferrer">Interstellar<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://interstellar.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">Interstellar<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://interstellar.customiseta.com.br" target="_blank" rel="noopener noreferrer">Interstellar<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Rook</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://rook.windctrl.md" target="_blank" rel="noopener noreferrer">Rook<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://rook.vdthe.com" target="_blank" rel="noopener noreferrer">Rook<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://rook.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">Rook<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://rook.spboootransauto.ru" target="_blank" rel="noopener noreferrer">Rook<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://rook.customiseta.com.br" target="_blank" rel="noopener noreferrer">Rook<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Flver</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://flver.vdthe.com" target="_blank" rel="noopener noreferrer">Flver<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://flver.spboootransauto.ru" target="_blank" rel="noopener noreferrer">Flver<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://flver.montanalibre.cl" target="_blank" rel="noopener noreferrer">Flver<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://flver.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">Flver<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://flver.customiseta.com.br" target="_blank" rel="noopener noreferrer">Flver<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Aurora</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://aurora.windctrl.md" target="_blank" rel="noopener noreferrer">Aurora<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://aurora.vdthe.com" target="_blank" rel="noopener noreferrer">Aurora<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://aurora.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">Aurora<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://aurora.spboootransauto.ru" target="_blank" rel="noopener noreferrer">Aurora<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://aurora.customiseta.com.br" target="_blank" rel="noopener noreferrer">Aurora<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">CINERA</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://cinera.vdthe.com" target="_blank" rel="noopener noreferrer">CINERA<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://cinera.spboootransauto.ru" target="_blank" rel="noopener noreferrer">CINERA<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://cinera.montanalibre.cl" target="_blank" rel="noopener noreferrer">CINERA<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://cinera.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">CINERA<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://cinera.customiseta.com.br" target="_blank" rel="noopener noreferrer">CINERA<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">SOLARAOS</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://solara.windctrl.md" target="_blank" rel="noopener noreferrer">SOLARAOS<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://solara.vdthe.com" target="_blank" rel="noopener noreferrer">SOLARAOS<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://solara.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">SOLARAOS<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://solara.spboootransauto.ru" target="_blank" rel="noopener noreferrer">SOLARAOS<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://solara.customiseta.com.br" target="_blank" rel="noopener noreferrer">SOLARAOS<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Triple T HD</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://triplethd.windctrl.md" target="_blank" rel="noopener noreferrer">Triple T HD<div class="label">WindCtrl</div></a>
+        <a class="floating-box" href="https://triplethd.spboootransauto.ru" target="_blank" rel="noopener noreferrer">Triple T HD<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://triplethd.montanalibre.cl" target="_blank" rel="noopener noreferrer">Triple T HD<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://triplethd.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">Triple T HD<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://triplethd.customiseta.com.br" target="_blank" rel="noopener noreferrer">Triple T HD<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">SPACE</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://space.vdthe.com" target="_blank" rel="noopener noreferrer">SPACE<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://space.spboootransauto.ru" target="_blank" rel="noopener noreferrer">SPACE<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://space.montanalibre.cl" target="_blank" rel="noopener noreferrer">SPACE<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://space.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">SPACE<div class="label">Nutra IT</div></a>
+        <a class="floating-box" href="https://space.customiseta.com.br" target="_blank" rel="noopener noreferrer">SPACE<div class="label">Customiseta</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">UTOPIA</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://utopia.vdthe.com" target="_blank" rel="noopener noreferrer">UTOPIA<div class="label">VDThe</div></a>
+        <a class="floating-box" href="https://utopia.spboootransauto.ru" target="_blank" rel="noopener noreferrer">UTOPIA<div class="label">SPBOO Transauto</div></a>
+        <a class="floating-box" href="https://utopia.montanalibre.cl" target="_blank" rel="noopener noreferrer">UTOPIA<div class="label">Montana Libre</div></a>
+        <a class="floating-box" href="https://utopia.nutra-it.co.kr" target="_blank" rel="noopener noreferrer">UTOPIA<div class="label">Nutra IT</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Shadow</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://calculas.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">Calculas</div></a>
+        <a class="floating-box" href="https://goshadow.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">GoShadow</div></a>
+        <a class="floating-box" href="https://research.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">Research</div></a>
+        <a class="floating-box" href="https://statetesting.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">State Testing</div></a>
+        <a class="floating-box" href="https://biologyprep.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">Biology Prep</div></a>
+        <a class="floating-box" href="https://bull33.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">Bull 33</div></a>
+        <a class="floating-box" href="https://learnhistory.b-cdn.net/" target="_blank" rel="noopener noreferrer">Shadow<div class="label">Learn History</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Axis</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://penelope-martinez-44.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Penelope Martinez</div></a>
+        <a class="floating-box" href="https://ava-perez-44.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Ava Perez</div></a>
+        <a class="floating-box" href="https://aiden-ramirez-27.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Aiden Ramirez</div></a>
+        <a class="floating-box" href="https://sophia-sanchez-11.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Sophia Sanchez</div></a>
+        <a class="floating-box" href="https://layla-johnson-48.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Layla Johnson</div></a>
+        <a class="floating-box" href="https://sebastian-robinson-35.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Sebastian Robinson</div></a>
+        <a class="floating-box" href="https://ava-lewis-94.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Ava Lewis</div></a>
+        <a class="floating-box" href="https://avery-miller-56.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Avery Miller</div></a>
+        <a class="floating-box" href="https://chloe-wright-83.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Chloe Wright</div></a>
+        <a class="floating-box" href="https://jacob-anderson-16.b-cdn.net/" target="_blank" rel="noopener noreferrer">Axis<div class="label">Jacob Anderson</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Vapor</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://biology-320.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Biology 320</div></a>
+        <a class="floating-box" href="https://history-532.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">History 532</div></a>
+        <a class="floating-box" href="https://economics-009.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Economics 009</div></a>
+        <a class="floating-box" href="https://biology-128.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Biology 128</div></a>
+        <a class="floating-box" href="https://physics-816.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Physics 816</div></a>
+        <a class="floating-box" href="https://economics-272.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Economics 272</div></a>
+        <a class="floating-box" href="https://science-489.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">Science 489</div></a>
+        <a class="floating-box" href="https://history-040.b-cdn.net/" target="_blank" rel="noopener noreferrer">Vapor<div class="label">History 040</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Infamous</h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://meganet2533.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Meganet 2533</div></a>
+        <a class="floating-box" href="https://cleanpath8848.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Cleanpath 8848</div></a>
+        <a class="floating-box" href="https://swiftgrid3076.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Swiftgrid 3076</div></a>
+        <a class="floating-box" href="https://ultraflux1248.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Ultraflux 1248</div></a>
+        <a class="floating-box" href="https://clearpipe6554.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Clearpipe 6554</div></a>
+        <a class="floating-box" href="https://apexzone4006.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Apexzone 4006</div></a>
+        <a class="floating-box" href="https://liteweb2235.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Liteweb 2235</div></a>
+        <a class="floating-box" href="https://purecache9745.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Purecache 9745</div></a>
+        <a class="floating-box" href="https://hyperweb7148.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Hyperweb 7148</div></a>
+        <a class="floating-box" href="https://primecdn9677.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Primecdn 9677</div></a>
+        <a class="floating-box" href="https://hyperflux3351.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Hyperflux 3351</div></a>
+        <a class="floating-box" href="https://boldwave6751.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Boldwave 6751</div></a>
+        <a class="floating-box" href="https://ultracore7537.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Ultracore 7537</div></a>
+        <a class="floating-box" href="https://primeweb9613.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Primeweb 9613</div></a>
+        <a class="floating-box" href="https://fastbeam6500.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Fastbeam 6500</div></a>
+        <a class="floating-box" href="https://primeweb6326.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Primeweb 6326</div></a>
+        <a class="floating-box" href="https://brightnode9566.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Brightnode 9566</div></a>
+        <a class="floating-box" href="https://fastweb2991.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Fastweb 2991</div></a>
+        <a class="floating-box" href="https://swiftcore4351.b-cdn.net/" target="_blank" rel="noopener noreferrer">Infamous<div class="label">Swiftcore 4351</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Waves <span class="recent-badge">New</span></h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://jeremyjeremy.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Jeremy Jeremy</div></a>
+        <a class="floating-box" href="https://clavgotarrested.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Clav Got Arrested</div></a>
+        <a class="floating-box" href="https://dfdffhahg.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">DFDFFHahg</div></a>
+        <a class="floating-box" href="https://gfhjajklhgka.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">GFHJ Ajklhgka</div></a>
+        <a class="floating-box" href="https://gfhjsjkak.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">GFHJsjkak</div></a>
+        <a class="floating-box" href="https://gfsafasgfda.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">GFSA Fasgfda</div></a>
+        <a class="floating-box" href="https://gjfkahghfjkg.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Gjfkahghfjkg</div></a>
+        <a class="floating-box" href="https://weiland.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Weiland</div></a>
+        <a class="floating-box" href="https://cardiovascular-a4x6y3g3k9.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Cardiovascular</div></a>
+        <a class="floating-box" href="https://desk-aci4nmk.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Desk</div></a>
+        <a class="floating-box" href="https://fifteen-a00ql9.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Fifteen</div></a>
+        <a class="floating-box" href="https://flag-n0838fxgb.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Flag</div></a>
+        <a class="floating-box" href="https://gospel-fe8u41.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Gospel</div></a>
+        <a class="floating-box" href="https://len-caxqw9l.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Len</div></a>
+        <a class="floating-box" href="https://mall-ro36nes161.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Mall</div></a>
+        <a class="floating-box" href="https://nirvana-6xt357yx.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Nirvana</div></a>
+        <a class="floating-box" href="https://operator-fbt9zbcyvx.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Operator</div></a>
+        <a class="floating-box" href="https://tribute-66dkbk.b-cdn.net/" target="_blank" rel="noopener noreferrer">Waves<div class="label">Tribute</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Overcloaked <span class="recent-badge">New</span></h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://chemistry-586379.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Chemistry 586379</div></a>
+        <a class="floating-box" href="https://science-611691.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Science 611691</div></a>
+        <a class="floating-box" href="https://calculator-217497.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Calculator 217497</div></a>
+        <a class="floating-box" href="https://biology-884579.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Biology 884579</div></a>
+        <a class="floating-box" href="https://ai-softwares-340114.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">AI Softwares 340114</div></a>
+        <a class="floating-box" href="https://tutoring-322212.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Tutoring 322212</div></a>
+        <a class="floating-box" href="https://photo-720391.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Photo 720391</div></a>
+        <a class="floating-box" href="https://development-667667.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Development 667667</div></a>
+        <a class="floating-box" href="https://ap-classes-327734.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">AP Classes 327734</div></a>
+        <a class="floating-box" href="https://compsci-803882.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">CompSci 803882</div></a>
+        <a class="floating-box" href="https://misa-331926.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">MISA 331926</div></a>
+        <a class="floating-box" href="https://ela-846477.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">ELA 846477</div></a>
+        <a class="floating-box" href="https://mcap-494219.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">MCAP 494219</div></a>
+        <a class="floating-box" href="https://math-105803.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Math 105803</div></a>
+        <a class="floating-box" href="https://texaslearning-36861.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Texas Learning 36861</div></a>
+        <a class="floating-box" href="https://modernworldhistory-596867.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Modern World History 596867</div></a>
+        <a class="floating-box" href="https://american-history-97197.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">American History 97197</div></a>
+        <a class="floating-box" href="https://art-69279.b-cdn.net/" target="_blank" rel="noopener noreferrer">Overcloaked<div class="label">Art 69279</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Celestial <span class="recent-badge">New</span></h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://abigail-williams-24.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Abigail Williams 24</div></a>
+        <a class="floating-box" href="https://emily-jackson-29.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Emily Jackson 29</div></a>
+        <a class="floating-box" href="https://elizabeth-moore-51.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Elizabeth Moore 51</div></a>
+        <a class="floating-box" href="https://evelyn-thompson-90.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Evelyn Thompson 90</div></a>
+        <a class="floating-box" href="https://william-moore-52.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">William Moore 52</div></a>
+        <a class="floating-box" href="https://ava-martinez-54.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Ava Martinez 54</div></a>
+        <a class="floating-box" href="https://charlotte-martin-21.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Charlotte Martin 21</div></a>
+        <a class="floating-box" href="https://abigail-williams-43.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Abigail Williams 43</div></a>
+        <a class="floating-box" href="https://avery-lewis-17.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Avery Lewis 17</div></a>
+        <a class="floating-box" href="https://daniel-harris-12.b-cdn.net/" target="_blank" rel="noopener noreferrer">Celestial<div class="label">Daniel Harris 12</div></a>
+      </div>
+    </section>
+    <section class="proxy-group">
+      <h2 class="group-header">Selenite <span class="recent-badge">New</span></h2>
+      <div class="proxy-grid">
+        <a class="floating-box" href="https://ap-classes-63409.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">AP Classes 63409</div></a>
+        <a class="floating-box" href="https://biology-83636.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Biology 83636</div></a>
+        <a class="floating-box" href="https://art-43220.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Art 43220</div></a>
+        <a class="floating-box" href="https://tutoring-74760.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Tutoring 74760</div></a>
+        <a class="floating-box" href="https://biology-41654.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Biology 41654</div></a>
+        <a class="floating-box" href="https://biology-81319.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Biology 81319</div></a>
+        <a class="floating-box" href="https://art-31912.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Art 31912</div></a>
+        <a class="floating-box" href="https://calculator-70391.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Calculator 70391</div></a>
+        <a class="floating-box" href="https://chemistry-62813.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Chemistry 62813</div></a>
+        <a class="floating-box" href="https://american-history-76150.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">American History 76150</div></a>
+        <a class="floating-box" href="https://compsci-4376.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">CompSci 4376</div></a>
+        <a class="floating-box" href="https://texaslearning-81940.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Texas Learning 81940</div></a>
+        <a class="floating-box" href="https://chemistry-41275.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Chemistry 41275</div></a>
+        <a class="floating-box" href="https://math-14815.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Math 14815</div></a>
+        <a class="floating-box" href="https://tutoring-22725.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Tutoring 22725</div></a>
+        <a class="floating-box" href="https://chemistry-86841.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">Chemistry 86841</div></a>
+        <a class="floating-box" href="https://ela-33744.b-cdn.net/" target="_blank" rel="noopener noreferrer">Selenite<div class="label">ELA 33744</div></a>
+      </div>
+    </section>
     <p class="empty-state" id="empty-state" hidden>No links match your search. Try another name or keyword.</p>
   </main>
   <aside class="update-rail" aria-label="Latest updates">
     <section class="update-card">
-      <h2>100+ links</h2>
-      <p>DEC 12</p>
+      <h2>319 links</h2>
+      <p>37 collections</p>
+      <span class="updated-at" id="updated-at"></span>
+    </section>
+    <section class="help-card" aria-label="Link and availability information">
+      <h3>Availability</h3>
+      <p>Link availability is not checked automatically. Browser-only checks can be blocked by cross-origin rules and may report false results.</p>
+      <p class="updated-at">Link icons are generated locally; no external icon service is used.</p>
     </section>
   </aside>
   </div>
@@ -323,8 +682,213 @@
     const searchInput = document.getElementById("link-search");
     const searchStatus = document.getElementById("search-status");
     const emptyState = document.getElementById("empty-state");
+    const toolbarStatus = document.getElementById("toolbar-status");
+    const sortSelect = document.getElementById("sort-links");
+    const domainSelect = document.getElementById("domain-filter");
     const groups = [...document.querySelectorAll(".proxy-group")];
     const links = [...document.querySelectorAll(".floating-box")];
+    const recentGroupNames = new Set(["Waves", "Overcloaked", "Celestial", "Selenite"]);
+    const originalGroupOrder = new Map(groups.map((group, index) => [group, index]));
+    const originalCardOrder = new Map();
+    let storageAvailable = true;
+    let favorites = readStored("tuff-favorites", []);
+    let visits = readStored("tuff-visits", {});
+    let favoritesOnly = false;
+    let recentOnly = false;
+    let domainFilter = "";
+
+    function readStored(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch (error) {
+        storageAvailable = false;
+        console.error(`Unable to read ${key} from local storage.`, error);
+        return fallback;
+      }
+    }
+
+    function saveStored(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (error) {
+        storageAvailable = false;
+        toolbarStatus.textContent = "Your browser could not save preferences; changes will not persist.";
+        console.error(`Unable to save ${key} to local storage.`, error);
+      }
+    }
+
+    if (!Array.isArray(favorites)) {
+      console.error("Saved favorites were not a list; resetting the saved value.");
+      favorites = [];
+    }
+    if (!visits || Array.isArray(visits) || typeof visits !== "object") {
+      console.error("Saved visit counts were invalid; resetting the saved value.");
+      visits = {};
+    }
+
+    function groupName(group) {
+      return group.querySelector(".group-header").childNodes[0].textContent.trim();
+    }
+
+    groups.forEach((group) => {
+      if (recentGroupNames.has(groupName(group))) {
+        group.dataset.added = "2026-12-12";
+      }
+    });
+
+    const recentGroups = groups.filter((group) => group.dataset.added);
+    const recentDate = recentGroups.length
+      ? new Date(Math.max(...recentGroups.map((group) => new Date(group.dataset.added).getTime())))
+      : new Date();
+    const isRecent = (group) => {
+      const added = new Date(group.dataset.added);
+      const age = Date.now() - added.getTime();
+      return Number.isFinite(added.getTime()) && age >= 0 && age <= 30 * 24 * 60 * 60 * 1000;
+    };
+
+    groups.forEach((group) => {
+      group.querySelectorAll(".floating-box").forEach((link, index) => {
+        const grid = link.parentElement;
+        const wrapper = document.createElement("div");
+        wrapper.className = "link-card";
+        grid.insertBefore(wrapper, link);
+        wrapper.append(link);
+        if (!originalCardOrder.has(grid)) originalCardOrder.set(grid, []);
+        originalCardOrder.get(grid).push(wrapper);
+
+        const url = new URL(link.href);
+        link.dataset.host = url.hostname;
+        const favicon = document.createElement("span");
+        favicon.className = "favicon";
+        favicon.setAttribute("aria-hidden", "true");
+        favicon.textContent = url.hostname[0].toUpperCase();
+        link.insertBefore(favicon, link.firstChild);
+
+        const hostname = document.createElement("span");
+        hostname.className = "domain-name";
+        hostname.textContent = url.hostname;
+        link.insertBefore(hostname, link.querySelector(".label"));
+
+        const availability = document.createElement("span");
+        availability.className = "status-tag";
+        availability.textContent = "Unverified";
+        availability.title = "Availability is not checked automatically";
+        wrapper.append(availability);
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const favoriteButton = document.createElement("button");
+        favoriteButton.className = "card-action favorite-action";
+        favoriteButton.type = "button";
+        favoriteButton.setAttribute("aria-label", "Add to favorites");
+        favoriteButton.title = "Add to favorites";
+        favoriteButton.textContent = "☆";
+        favoriteButton.setAttribute("aria-pressed", "false");
+        favoriteButton.addEventListener("click", () => {
+          const index = favorites.indexOf(link.href);
+          if (index === -1) favorites.push(link.href);
+          else favorites.splice(index, 1);
+          saveStored("tuff-favorites", favorites);
+          updateFavoriteButton(favoriteButton, link.href);
+          filterLinks();
+        });
+
+        const copyButton = document.createElement("button");
+        copyButton.className = "card-action";
+        copyButton.type = "button";
+        copyButton.setAttribute("aria-label", `Copy ${url.hostname}`);
+        copyButton.title = "Copy link";
+        copyButton.textContent = "⧉";
+        copyButton.addEventListener("click", async () => {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            toolbarStatus.textContent = "Clipboard access is unavailable in this browser context.";
+            return;
+          }
+          try {
+            await navigator.clipboard.writeText(link.href);
+            toolbarStatus.textContent = `Copied ${url.hostname}`;
+          } catch (error) {
+            toolbarStatus.textContent = "Could not copy the link; check clipboard permissions.";
+            console.error("Clipboard write failed.", error);
+          }
+        });
+
+        actions.append(favoriteButton, copyButton);
+        wrapper.append(actions);
+        updateFavoriteButton(favoriteButton, link.href);
+        link.addEventListener("click", () => {
+          visits[link.href] = (Number(visits[link.href]) || 0) + 1;
+          saveStored("tuff-visits", visits);
+        });
+      });
+
+      const header = group.querySelector(".group-header");
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.className = "open-group";
+      openButton.textContent = "Open visible";
+      openButton.setAttribute("aria-label", `Open visible links in ${groupName(group)}`);
+      openButton.addEventListener("click", () => openLinks(group.querySelectorAll(".floating-box:not([hidden])")));
+      header.append(openButton);
+    });
+
+    function updateFavoriteButton(button, href) {
+      const active = favorites.includes(href);
+      button.textContent = active ? "★" : "☆";
+      button.title = active ? "Remove from favorites" : "Add to favorites";
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-pressed", String(active));
+    }
+
+    [...new Set(links.map((link) => link.dataset.host))].sort().forEach((hostname) => {
+      const option = document.createElement("option");
+      option.value = hostname;
+      option.textContent = hostname;
+      domainSelect.append(option);
+    });
+
+    function arrangeLinks() {
+      const mode = sortSelect.value;
+      groups.forEach((group) => {
+        group.querySelectorAll(".proxy-grid").forEach((grid) => {
+          const original = originalCardOrder.get(grid) || [];
+          const cards = [...original];
+          if (mode === "alpha") {
+            cards.sort((a, b) => a.querySelector(".domain-name").textContent.localeCompare(b.querySelector(".domain-name").textContent));
+          } else if (mode === "visited") {
+            cards.sort((a, b) => (Number(visits[b.querySelector(".floating-box").href]) || 0) - (Number(visits[a.querySelector(".floating-box").href]) || 0));
+          }
+          cards.forEach((card) => grid.append(card));
+        });
+      });
+
+      const orderedGroups = [...groups];
+      if (mode === "alpha") {
+        orderedGroups.sort((a, b) => groupName(a).localeCompare(groupName(b)));
+      } else if (mode === "count") {
+        orderedGroups.sort((a, b) => b.querySelectorAll(".floating-box").length - a.querySelectorAll(".floating-box").length);
+      } else if (mode === "visited") {
+        const groupVisits = (group) => [...group.querySelectorAll(".floating-box")].reduce((sum, link) => sum + (Number(visits[link.href]) || 0), 0);
+        orderedGroups.sort((a, b) => groupVisits(b) - groupVisits(a));
+      } else {
+        orderedGroups.sort((a, b) => originalGroupOrder.get(a) - originalGroupOrder.get(b));
+      }
+      orderedGroups.forEach((group) => group.parentElement.insertBefore(group, emptyState));
+    }
+
+    function openLinks(linkList) {
+      const targets = [...linkList].filter((link) => !link.hidden && !link.closest(".proxy-group").hidden);
+      if (!targets.length) {
+        toolbarStatus.textContent = "There are no visible links to open.";
+        return;
+      }
+      if (!window.confirm(`Open ${targets.length} links in new tabs? Your browser may block some pop-ups.`)) return;
+      targets.forEach((link) => {
+        window.open(link.href, "_blank", "noopener,noreferrer");
+      });
+      toolbarStatus.textContent = `Attempted to open ${targets.length} tabs; your browser may block some pop-ups.`;
+    }
 
     function filterLinks() {
       const query = searchInput.value.trim().toLowerCase();
@@ -334,24 +898,57 @@
       groups.forEach((group) => {
         let groupLinks = 0;
         group.querySelectorAll(".floating-box").forEach((link) => {
-          const matches = !query || `${link.textContent} ${link.href}`.toLowerCase().includes(query);
+          const matchesQuery = !query || `${link.textContent} ${link.href}`.toLowerCase().includes(query);
+          const matchesFavorite = !favoritesOnly || favorites.includes(link.href);
+          const matchesDomain = !domainFilter || link.dataset.host === domainFilter;
+          const matches = matchesQuery && matchesFavorite && matchesDomain;
           link.hidden = !matches;
+          link.closest(".link-card").hidden = !matches || (recentOnly && !isRecent(group));
           if (matches) groupLinks += 1;
         });
-        group.hidden = groupLinks === 0;
+        const matchesRecent = !recentOnly || isRecent(group);
+        group.hidden = groupLinks === 0 || !matchesRecent;
         if (groupLinks > 0) {
-          visibleLinks += groupLinks;
-          visibleGroups += 1;
+          if (matchesRecent) {
+            visibleLinks += groupLinks;
+            visibleGroups += 1;
+          }
         }
       });
 
       emptyState.hidden = visibleLinks > 0;
-      searchStatus.textContent = query
+      const hasFilters = query || favoritesOnly || recentOnly || domainFilter;
+      searchStatus.textContent = hasFilters
         ? `${visibleLinks} link${visibleLinks === 1 ? "" : "s"} found in ${visibleGroups} collection${visibleGroups === 1 ? "" : "s"}`
         : `${links.length} links across ${groups.length} collections`;
     }
 
     searchInput.addEventListener("input", filterLinks);
+    sortSelect.addEventListener("change", () => {
+      arrangeLinks();
+      filterLinks();
+    });
+    domainSelect.addEventListener("change", () => {
+      domainFilter = domainSelect.value;
+      filterLinks();
+    });
+    document.getElementById("favorites-toggle").addEventListener("click", (event) => {
+      favoritesOnly = !favoritesOnly;
+      event.currentTarget.setAttribute("aria-pressed", String(favoritesOnly));
+      filterLinks();
+    });
+    document.getElementById("recent-toggle").addEventListener("click", (event) => {
+      recentOnly = !recentOnly;
+      event.currentTarget.setAttribute("aria-pressed", String(recentOnly));
+      filterLinks();
+    });
+    document.getElementById("theme-toggle").addEventListener("click", (event) => {
+      const light = document.body.classList.toggle("light-theme");
+      event.currentTarget.textContent = light ? "Dark theme" : "Light theme";
+      event.currentTarget.setAttribute("aria-pressed", String(light));
+      saveStored("tuff-theme", light ? "light" : "dark");
+    });
+    document.getElementById("open-visible").addEventListener("click", () => openLinks(links));
     document.querySelectorAll(".floating-box").forEach((link) => {
       link.addEventListener("pointermove", (event) => {
         const rect = link.getBoundingClientRect();
@@ -370,6 +967,23 @@
       }
     });
 
+    const savedTheme = readStored("tuff-theme", "dark");
+    if (savedTheme === "light") {
+      document.body.classList.add("light-theme");
+      const themeButton = document.getElementById("theme-toggle");
+      themeButton.textContent = "Dark theme";
+      themeButton.setAttribute("aria-pressed", "true");
+    }
+    document.querySelector(".update-card h2").textContent = `${links.length} links`;
+    document.querySelector(".update-card p").textContent = `${groups.length} collections`;
+    document.getElementById("updated-at").textContent = `Page opened: ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date())}`;
+    if (recentDate.getTime()) {
+      recentGroups.forEach((group) => {
+        if (!isRecent(group)) group.querySelector(".recent-badge")?.remove();
+      });
+    }
+    if (!storageAvailable) toolbarStatus.textContent = "Browser storage is unavailable; favorites and visit counts may not persist.";
+    arrangeLinks();
     filterLinks();
   </script>
 </body>
