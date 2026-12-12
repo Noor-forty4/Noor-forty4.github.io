@@ -81,7 +81,6 @@
     .link-card{position:relative;min-width:0}
     .link-card .floating-box{height:100%;padding-top:27px;padding-bottom:38px}
     .link-card .label{margin-top:5px}
-    .domain-name{display:block;position:relative;z-index:1;max-width:100%;margin-top:4px;color:#819caf;font-size:10px;overflow-wrap:anywhere}
     .favicon{position:absolute;top:9px;left:9px;width:20px;height:20px;display:grid;place-items:center;border:1px solid rgba(99,215,255,.3);border-radius:6px;background:linear-gradient(145deg,#65d9ff,#8e72ff);color:#07101f;font-size:11px;font-weight:900}
     .status-tag{position:absolute;left:8px;bottom:8px;color:#a8c2d3;font-size:9px;font-weight:700}
     .card-actions{position:absolute;right:6px;bottom:5px;display:flex;gap:4px}
@@ -154,7 +153,7 @@
       <button id="open-visible" type="button">Open visible links</button>
       <details class="instructions">
         <summary>How to use</summary>
-        <p>Search by collection, name, or domain. Save favorites with the star, copy a URL with the copy button, and use the domain filter to narrow results. Availability is unverified until you open a link.</p>
+        <p>Search by collection, name, or domain. Save favorites with the star and use the domain filter to narrow results. Availability is unverified until you open a link.</p>
       </details>
       <p class="toolbar-status" id="toolbar-status" role="status" aria-live="polite"></p>
     </div>
@@ -765,11 +764,6 @@
         favicon.textContent = url.hostname[0].toUpperCase();
         link.insertBefore(favicon, link.firstChild);
 
-        const hostname = document.createElement("span");
-        hostname.className = "domain-name";
-        hostname.textContent = url.hostname;
-        link.insertBefore(hostname, link.querySelector(".label"));
-
         const availability = document.createElement("span");
         availability.className = "status-tag";
         availability.textContent = "Unverified";
@@ -794,27 +788,7 @@
           filterLinks();
         });
 
-        const copyButton = document.createElement("button");
-        copyButton.className = "card-action";
-        copyButton.type = "button";
-        copyButton.setAttribute("aria-label", `Copy ${url.hostname}`);
-        copyButton.title = "Copy link";
-        copyButton.textContent = "⧉";
-        copyButton.addEventListener("click", async () => {
-          if (!navigator.clipboard || !navigator.clipboard.writeText) {
-            toolbarStatus.textContent = "Clipboard access is unavailable in this browser context.";
-            return;
-          }
-          try {
-            await navigator.clipboard.writeText(link.href);
-            toolbarStatus.textContent = `Copied ${url.hostname}`;
-          } catch (error) {
-            toolbarStatus.textContent = "Could not copy the link; check clipboard permissions.";
-            console.error("Clipboard write failed.", error);
-          }
-        });
-
-        actions.append(favoriteButton, copyButton);
+        actions.append(favoriteButton);
         wrapper.append(actions);
         updateFavoriteButton(favoriteButton, link.href);
         link.addEventListener("click", () => {
@@ -855,7 +829,7 @@
           const original = originalCardOrder.get(grid) || [];
           const cards = [...original];
           if (mode === "alpha") {
-            cards.sort((a, b) => a.querySelector(".domain-name").textContent.localeCompare(b.querySelector(".domain-name").textContent));
+            cards.sort((a, b) => a.querySelector(".floating-box").dataset.host.localeCompare(b.querySelector(".floating-box").dataset.host));
           } else if (mode === "visited") {
             cards.sort((a, b) => (Number(visits[b.querySelector(".floating-box").href]) || 0) - (Number(visits[a.querySelector(".floating-box").href]) || 0));
           }
